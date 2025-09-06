@@ -30,6 +30,7 @@ except:
 # Replace with your actual serial port name
 PORT_NAME = 'COM1'  # On Linux/Mac, use '/dev/ttyS0' or similar
 CONSOLE_OUTPUT = False
+KEYPRESS = Key.shift_l
 
 
 
@@ -63,10 +64,10 @@ def update(ctx):
             return
 
         if ctx.pedal_pressed == False:
-            ctx.kb_sender.release(Key.shift_l)
+            ctx.kb_sender.release(KEYPRESS)
             ctx.message = "pedal up"
         else:
-            ctx.kb_sender.press(Key.shift_l)
+            ctx.kb_sender.press(KEYPRESS)
             ctx.message = "pedal down"
 
 
